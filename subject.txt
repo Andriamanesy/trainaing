@@ -1,0 +1,101 @@
+Voici une série de 20 exercices progressifs, classés par niveaux, pour maîtriser l'ensemble des mécanismes de gestion d'erreurs en C++.
+
+Pour en tirer le maximum, essaie de les coder en appliquant les bonnes pratiques modernes (notamment l'utilisation de `const std::exception&` et la gestion propre des ressources).
+
+---
+
+## Niveau 1 : Les Fondations (`try`, `catch`, `throw` basiques)
+
+### 1. La division sécurisée
+
+Écris une fonction `double diviser(double a, double b)`. Si `b` est égal à `0`, lance une exception sous forme de chaîne de caractères (`const char*` ou `std::string`). Attrape-la dans le `main` et affiche le message.
+
+### 2. Validation d'âge
+
+Crée une fonction `void verifierAge(int age)` qui lance un simple `int` (le code d'erreur `403`) si l'âge est inférieur à 18. Gère cette erreur dans ton `main`.
+
+### 3. Le type d'exception mismatch
+
+Reprends l'exercice 2, mais fais en sorte que le bloc `catch` attende un `double`. Lance un `int`. Observe ce qui se passe lorsque le programme plante (faute d'avoir trouvé le bon attrapeur).
+
+### 4. L'attrape-tout (`catch (...)`)
+
+Corrige l'exercice 3 en ajoutant un bloc `catch (...)` à la fin de ta structure pour intercepter toutes les exceptions non spécifiées et éviter le crash du programme.
+
+### 5. Chaînage de blocs `catch`
+
+Crée une fonction qui génère aléatoirement trois types de lancers différents : un `int`, un `double`, ou un `std::string`. Écris un unique bloc `try` suivi de trois blocs `catch` spécifiques pour traiter chaque cas correctement.
+
+---
+
+## Niveau 2 : La bibliothèque standard (`<stdexcept>`)
+
+### 6. Le vecteur et le hors-limites
+
+Crée un `std::vector<int>` de 3 éléments. Tente d'accéder au 10ème élément en utilisant la méthode `.at()`. Encapsule cela dans un `try/catch` et intercepte l'exception standard appropriée (`std::out_of_range`). Affiche le message renvoyé par `.what()`.
+
+### 7. L'argument invalide
+
+Écris une fonction `double calculerRacine(double x)`. Si `x` est négatif, lance une exception standard `std::invalid_argument` avec un message explicite. Attrape-la dans le `main`.
+
+### 8. Erreur d'exécution de fichier
+
+Simule l'ouverture d'un fichier de configuration. Si le fichier n'existe pas, lance une `std::runtime_error`. Explique dans ton code pourquoi `runtime_error` est plus appropriée ici que `logic_error`.
+
+### 9. La mémoire saturée (`std::bad_alloc`)
+
+Écris un bloc `try` qui tente d'allouer dynamiquement un tableau gigantesque d'entiers avec `new` (par exemple un milliard de milliards d'éléments). Attrape l'exception `std::bad_alloc` générée automatiquement par le système.
+
+### 10. Le piège du polymorphisme (Slicing)
+
+Crée un bloc `catch` qui attrape la classe parente `std::exception` **par valeur** (sans le `&`). Lance une `std::out_of_range`. Vérifie si la fonction `.what()` affiche toujours le message détaillé ou s'il a été tronqué. Modifie ensuite pour attraper par `const std::exception&` et compare.
+
+---
+
+## Niveau 3 : Exceptions personnalisées et Polymorphisme
+
+### 11. Ta première classe d'exception
+
+Crée une classe `ErreurMatrice` qui hérite directement de `std::exception`. Redéfinis la méthode `const char* what() const noexcept override` pour qu'elle renvoie `"Dimensions incompatibles"`.
+
+### 12. Exception personnalisée avec message dynamique
+
+Crée une classe `ErreurStock` qui hérite de `std::runtime_error`. Fais en sorte que son constructeur accepte un identifiant d'article pour générer un message du type `"L'article #402 n'est plus en stock"`.
+
+### 13. Hiérarchie d'exceptions maison
+
+Crée une classe parente `ErreurBanque` (dérivée de `std::exception`), puis deux sous-classes : `SoldeInsuffisantException` et `CompteBloqueException`. Écris un code qui lance une sous-classe mais qui l'attrape en utilisant la classe parente par référence.
+
+### 14. L'ordre des blocs `catch` parent/enfant
+
+Reprends la hiérarchie de l'exercice 13. Place le bloc `catch(const ErreurBanque&)` **avant** le bloc `catch(const SoldeInsuffisantException&)`. Regarde les avertissements de ton compilateur et comprends pourquoi l'ordre des blocs `catch` est crucial.
+
+### 15. Le relancement d'exception (`throw;` vide)
+
+Écris une fonction qui tente d'exécuter une tâche réseau. Si elle échoue, intercepte l'exception pour écrire une ligne de log dans la console (`std::cout`), puis relance l'exacte même exception en utilisant le mot-clé `throw;` sans argument pour que la fonction appelante la gère à son tour.
+
+---
+
+## Niveau 4 : Maîtrise avancée, RAII et `noexcept`
+
+### 16. Le contrat `noexcept`
+
+Crée une fonction déclarée avec le mot-clé `noexcept`. À l'intérieur, force un `throw 1;`. Exécute le programme et observe le comportement de `std::terminate` lors de la rupture du contrat de non-exception.
+
+### 17. Le danger des pointeurs nus (Fuite de mémoire)
+
+Écris une fonction qui alloue un tableau dynamique avec `int* ptr = new int[50]`, puis lance une exception juste après. Constate (via une analyse logique ou un outil) que `delete[] ptr` n'est jamais appelé, créant une fuite de mémoire.
+
+### 18. Résolution par le RAII (`std::unique_ptr`)
+
+Corrige l'exercice 17 en remplaçant le pointeur nu par un pointeur intelligent `std::unique_ptr<int[]>`. Relance l'exception et constate que la mémoire est automatiquement libérée grâce au mécanisme de *Stack Unwinding* (déroulement de la pile).
+
+### 19. Destructeur et exceptions : La zone interdite
+
+Crée une classe dont le destructeur lance volontairement une exception. Crée un objet de cette classe dans un bloc `try` qui lève *déjà* une autre exception. Regarde le programme planter instantanément (il est interdit de lever une exception pendant qu'une autre est déjà en cours de traitement).
+
+### 20. Mini-système robuste (Synthèse)
+
+Crée une classe `CompteBancaire`. Le constructeur doit valider que le solde initial est positif (`invalid_argument`). La méthode `retirer(montant)` doit lever une exception personnalisée si le solde devient négatif. Implémente une fonction de transfert entre deux comptes sécurisée : si le dépôt sur le second compte échoue, l'argent retiré du premier compte doit y être remis (garantie forte d'exception).
+
+---

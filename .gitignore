@@ -1,0 +1,55 @@
+# ==========================================
+# Fichiers exécutables et binaires générés
+# ==========================================
+*.out
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+
+# Ignorer l'exécutable par défaut de g++
+a.out
+
+# ==========================================
+# Dossiers de build (CMake, Make, Clang)
+# ==========================================
+build/
+Build/
+bin/
+obj/
+.cmake/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+
+# ==========================================
+# Éditeurs de code & IDEs
+# ==========================================
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# CLion / JetBrains
+.idea/
+cmake-build-debug/
+cmake-build-release/
+
+# Xcode (macOS)
+*.xcodeproj/
+*.xcworkspace/
+.DS_Store
+
+# ==========================================
+# Fichiers temporaires et logs
+# ==========================================
+*.log
+*.tmp
+*.swp
+*~
+

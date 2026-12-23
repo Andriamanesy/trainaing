@@ -1,0 +1,26 @@
+**Nom de l'exercice :** Polyset
+
+**Fichiers attendus :** `searchable_array_bag.cpp`, `searchable_array_bag.hpp`, `searchable_tree_bg.cpp` *(faute de frappe dans l'énoncé original : vérifier s'il faut `searchable_tree_bag.cpp`)*, `searchable_tree_bag.hpp`, `set.cpp`, `set.hpp`
+
+Vous trouverez dans ce répertoire plusieurs classes :
+
+* `bag` : une classe abstraite représentant un sac (*bag*)
+* `searchable_bag` : une classe abstraite représentant un sac dans lequel on peut effectuer des recherches
+* `array_bag` : une implémentation de `bag` utilisant un tableau comme structure de données sous-jacente
+* `tree_bag` : une implémentation de `bag` utilisant un arbre binaire de recherche comme structure de données sous-jacente
+
+Si vous ne savez pas ce qu'est un ensemble (*set*) ou un sac (*bag*) (la honte !), vous pouvez lire le fichier joint `shame.en.txt`.
+
+**Première partie :**
+
+Comme un sac sans fonction de recherche n'est pas très utile, implémentez deux classes `searchable_array_bag` et `searchable_tree_bag`, qui hériteront de `array_bag` et `tree_bag` et implémenteront la classe abstraite `searchable_bag`.
+
+**Deuxième partie :**
+
+Implémentez la classe `set` qui encapsulera (*wrap*) un `searchable_bag` pour le transformer en ensemble (*set*).
+
+Vous trouverez dans ce répertoire un `main` qui doit compiler avec votre code.
+
+Toutes les classes doivent respecter la forme canonique orthodoxe. N'oubliez pas le `const`.
+
+---

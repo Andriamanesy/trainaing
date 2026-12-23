@@ -1,0 +1,51 @@
+**Nom de l'exercice :** bigint
+
+**Fichiers attendus :** `bigint.hpp`, `bigint.cpp`
+
+En informatique, un *bignum* est un objet représentant un nombre de précision arbitraire ; c'est utile lorsqu'on veut stocker un nombre plus grand que `SIZE_MAX` sans perte de précision. On obtient souvent cela en stockant un tableau ou une chaîne contenant les différentes « parties » du nombre.
+
+Créez une classe appelée `bigint` qui stockera un entier non signé de précision arbitraire.
+
+Votre classe doit supporter l'addition, la comparaison et le « décalage de chiffres » (*digitshift*, comme un décalage de bits, mais au lieu de décaler les bits on décale les chiffres en base 10, ex. : `(42 << 3 == 42000)` et `(1337 >> 2 == 13)`).
+
+Votre `bigint` doit pouvoir être affiché avec l'opérateur `<<` (en base 10) et la sortie ne doit contenir aucun zéro inutile en tête.
+
+Vous trouverez un `main` dans ce répertoire qui doit fonctionner avec votre classe.
+
+---
+
+#include "bigint.hpp"
+#include <iostream>
+
+int main()
+{
+    const bigint a(42);
+    bigint b(21), c, d(1337), e(d);
+
+    std::cout << "a = " << a << std::endl;
+    std::cout << "b = " << b << std::endl;
+    std::cout << "c = " << c << std::endl;
+    std::cout << "d = " << d << std::endl;
+    std::cout << "e = " << e << std::endl;
+
+    std::cout << "a + b = " << a + b << std::endl;
+    std::cout << "(c += a) = " << (c += a) << std::endl;
+
+    std::cout << "b = " << b << std::endl;
+    std::cout << "++b = " << ++b << std::endl;
+    std::cout << "b++ = " << b++ << std::endl;
+
+    std::cout << "(b << 10) + 42 = " << ((b << 10) + 42) << std::endl;
+    std::cout << "(d <<= 4) = " << (d <<= 4) << std::endl;
+    std::cout << "(d >>= 2) = " << (d >>= (const bigint)2) << std::endl;
+
+    std::cout << "a =" << a << std::endl;
+    std::cout << "d =" << d << std::endl;
+
+    std::cout << "(d < a) = " << (d < a) << std::endl;
+    std::cout << "(d <= a) = " << (d <= a) << std::endl;
+    std::cout << "(d > a) = " << (d > a) << std::endl;
+    std::cout << "(d >= a) = " << (d >= a) << std::endl;
+    std::cout << "(d == a) = " << (d == a) << std::endl;
+    std::cout << "(d != a) = " << (d != a) << std::endl;
+}
